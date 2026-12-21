@@ -1,0 +1,84 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* stops iPhones from resizing text when you rotate the phone */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    @apply bg-ink font-display text-white antialiased;
+    overflow-x: hidden;
+    /* removes the grey flash when tapping links on iPhone */
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  ::selection {
+    @apply bg-brand text-black;
+  }
+
+  /* 16px inputs stop iOS Safari from zooming in when a field is tapped */
+  input,
+  textarea {
+    font-size: 16px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  /* Side padding that also respects the iPhone notch in landscape */
+  .page-x {
+    padding-left: max(1.25rem, env(safe-area-inset-left));
+    padding-right: max(1.25rem, env(safe-area-inset-right));
+  }
+  @media (min-width: 640px) {
+    .page-x {
+      padding-left: max(2rem, env(safe-area-inset-left));
+      padding-right: max(2rem, env(safe-area-inset-right));
+    }
+  }
+
+  /* Full-screen height that works with the iPhone Safari address bar */
+  .hero-height {
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] min-w-[44px] items-center justify-center gap-2 rounded-full px-6 text-sm font-semibold tracking-wide transition-colors duration-300;
+  }
+  .btn-solid {
+    @apply bg-brand text-black shadow-glow;
+  }
+  .btn-outline {
+    @apply border-2 border-brand text-white;
+  }
+  .btn-solid:active {
+    @apply bg-brand-soft;
+  }
+  .btn-outline:active {
+    @apply bg-brand text-black;
+  }
+  /* hover styles only on devices that really have a mouse */
+  @media (hover: hover) {
+    .btn-solid:hover {
+      @apply bg-brand-soft;
+    }
+    .btn-outline:hover {
+      @apply bg-brand text-black;
+    }
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-ink-line bg-ink-card px-4 py-3 text-white placeholder:text-white/40 focus:border-brand focus:outline-none;
+  }
+}
